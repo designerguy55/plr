@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Photography &amp; Realism Vault - 30 More DFY AI Image Prompt Guides</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #141414;
+    --surface: #1e1e1e;
+    --surface2: #262626;
+    --border: #333333;
+    --blue: #1a1a1a;
+    --blue-light: #ffffff;
+    --blue-dim: #4d4d4d;
+    --text: #f2f2f0;
+    --text-muted: #a6a6a3;
+    --green: #4a7a5c;
+    --amber: #8a8a86;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; }
+  section.tight { padding: 48px 0; }
+  h1, h2, h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #1a1a1a;
+    text-align: center;
+  }
+  h1 span, h2 span { color: #b5643f; }
+  p { color: #1a1a1a; font-weight: 300; font-size: 18px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid var(--blue-dim);
+    background: rgba(26,26,26,0.06);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .badge.amber {
+    color: #1a1a1a;
+    border-color: #d9a441;
+    background: rgba(26,26,26,0.08);
+  }
+
+  /* TOP ANNOUNCEMENT BANNER */
+  .top-banner {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    text-align: center;
+  }
+  .top-banner p {
+    color: var(--text);
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+
+  /* LIGHT THEME OVERRIDE */
+  .light {
+    --bg: #ffffff;
+    --surface: #f7f7f6;
+    --surface2: #eeeeec;
+    --border: #dcdcda;
+    --text: #1a1a1a;
+    --text-muted: #6e6e6b;
+    --blue-light: #1a1a1a;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .light.bg-grey { background: #f7f7f5; }
+
+  /* HERO */
+  header.hero {
+    text-align: center;
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero h1 { font-size: clamp(32px, 5.2vw, 54px); margin-bottom: 20px; }
+
+  /* SECTION HEADERS */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+    display: block;
+    text-align: center;
+  }
+  section h2 { font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 16px; }
+
+  /* FEATURE LIST */
+  .feature-list { list-style: none; margin-top: 8px; }
+  .feature-list li {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 20px;
+    color: var(--text);
+    align-items: flex-start;
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-list .ico-badge {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(26,26,26,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .feature-list .ico-badge svg { width: 19px; height: 19px; stroke: var(--blue); fill: none; }
+  .feature-list .sub { display: block; font-size: 18px; color: var(--text-muted); margin-top: 2px; font-weight: 300; }
+
+  /* CATEGORY GRID */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+  @media (max-width: 640px) { .category-grid { grid-template-columns: 1fr; } }
+  .category-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .category-card h3 {
+    text-align: left;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .category-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  .count-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    color: var(--blue);
+  }
+
+  /* WHATS INCLUDED */
+  .include-list { list-style: none; }
+  .include-list li {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+    color: var(--text);
+    align-items: flex-start;
+  }
+  .include-list li:last-child { border-bottom: none; }
+  .box-contents-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+  .box-contents-grid img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  @media (max-width: 700px) { .box-contents-grid { grid-template-columns: 1fr; } }
+  .include-list .ico-badge {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(26,26,26,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .include-list .ico-badge svg { width: 19px; height: 19px; stroke: var(--blue); fill: none; }
+  .include-list li .text-content { display: flex; flex-direction: column; }
+  .include-list li .text-content strong { color: var(--text); margin-bottom: 2px; }
+  .include-list li .text-content span.sub { font-size: 16.5px; color: var(--text-muted); font-weight: 300; }
+
+  /* PRICING */
+  .pricing-card {
+    background: #ffffff;
+    border: 1px solid #dcdcda;
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+    color: #1a1a1a;
+  }
+  .pricing-card h2 { color: #1a1a1a; }
+  .pricing-card .badge { margin-bottom: 16px; }
+  .pricing-card .sub { font-size: 15.5px; margin-bottom: 28px; color: #6e6e6b; }
+
+  /* NO THANKS LINK STYLING */
+  .no-thanks-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #6e6e6b;
+    text-decoration: underline;
+  }
+  .no-thanks-link:hover {
+    color: #1a1a1a;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 48px 24px 64px;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  footer a {
+    color: var(--blue-light);
+    text-decoration: none;
+    margin: 0 12px;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* GUIDE LISTS INSIDE CATEGORY CARDS */
+  .category-card.wide { grid-column: 1 / -1; }
+  .guide-list { list-style: none; margin-top: 12px; }
+  .guide-list li {
+    font-size: 15px;
+    color: var(--text);
+    padding: 7px 0 7px 22px;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+  .guide-list li::before { content: "\2713"; position: absolute; left: 0; color: #3f6b4f; font-weight: 700; }
+  .section-sub { font-size: 17.5px; text-align: center; margin: 0 auto 8px; max-width: 640px; }
+</style>
+<script type="text/javascript" src="https://warriorplus.com/o2/js/REPLACE_WITH_NEW_PRODUCT_ID" defer></script>
+</head>
+<body>
+
+<div class="top-banner">
+  <div class="wrap">
+    <p>Thanks for your purchase! Before you head to your downloads, check out this exclusive, one-time upgrade offer...</p>
+  </div>
+</div>
+
+<header class="hero light">
+  <div class="wrap">
+    <div class="badge">Exclusive Expansion Pack</div>
+    <h1>Add 30 More Done-For-You AI Guides For <span>Photography &amp; Realism</span></h1>
+    <div style="max-width: 680px; margin: 28px auto;">
+      <img src="images/photography-guides-box.jpg" alt="AI Photography &amp; Realism Vault Preview" style="width: 100%; height: auto; display: block; border-radius: 12px;">
+    </div>
+  </div>
+</header>
+
+<section class="light">
+  <div class="wrap">
+    <span class="eyebrow">Why Get This Upgrade?</span>
+    <h2>You have the social image guides. <span>Now create images that look like real photographs.</span></h2>
+    <ul class="feature-list" style="margin-top: 24px;">
+      <li>
+        <div>
+          <strong>Your 30 social guides cover feeds, carousels, and stories. This upgrade covers photo-realistic images.</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">Portraits, product shots, food, landscapes, interiors, and cinematic looks. 30 brand-new guides on the one skill that makes AI images believable.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Realistic photos are the hardest thing to prompt well</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">Plastic skin, warped hands, and flat lighting give AI images away. These guides show you the exact lighting, lens, and camera keywords that make results look like real photography.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>5 categories, 30 guides, same proven structure</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">Each guide gives you the core pillars, a keyword cheat sheet, a plug-and-play prompt formula, 10 done-for-you prompts, common mistakes to avoid, and quick editing tips, just like the guides you already have.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Replace expensive photoshoots and stock photos</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">Create headshots, product photos, food shots, travel scenes, and staged interiors for yourself or paying clients, without a camera, studio, or model.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Works with all major AI image generators</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">Built to work with Midjourney, ChatGPT/DALL-E, Gemini, Stable Diffusion, and other popular AI image tools, free or paid.</span>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<section class="tight light bg-grey">
+  <div class="wrap">
+    <span class="eyebrow">The Full Collection</span>
+    <h2>5 Categories. 30 Guides. <span>Photos That Look Real.</span></h2>
+    <p class="section-sub">Every guide comes as an editable PDF and DOCX, so you can use them as-is or rebrand them.</p>
+
+    <div class="category-grid">
+      <div class="category-card">
+        <span class="count-tag">6 GUIDES</span>
+        <h3>Portrait &amp; People Photography</h3>
+        <p>Natural, polished portraits with realistic skin, hands, and expressions.</p>
+        <ul class="guide-list">
+          <li>Professional Headshots &amp; Portraits</li>
+          <li>Candid &amp; Lifestyle People Photos</li>
+          <li>Family &amp; Couples Photography</li>
+          <li>Fashion &amp; Editorial Portraits</li>
+          <li>Fitness &amp; Active Lifestyle Photography</li>
+          <li>Hands, Details &amp; Close-Up Portraits</li>
+        </ul>
+      </div>
+
+      <div class="category-card">
+        <span class="count-tag">6 GUIDES</span>
+        <h3>Product, Food &amp; Commercial Photography</h3>
+        <p>Clean, high-end shots that make products and dishes look irresistible.</p>
+        <ul class="guide-list">
+          <li>Studio Product Photography</li>
+          <li>Lifestyle Product Scenes</li>
+          <li>Food &amp; Beverage Photography</li>
+          <li>Jewelry &amp; Luxury Item Photography</li>
+          <li>Flat Lay &amp; Overhead Photography</li>
+          <li>Stock-Style Business &amp; Office Photos</li>
+        </ul>
+      </div>
+
+      <div class="category-card">
+        <span class="count-tag">6 GUIDES</span>
+        <h3>Landscape, Travel &amp; Architecture</h3>
+        <p>Dramatic scenery and striking cityscapes with realistic depth and light.</p>
+        <ul class="guide-list">
+          <li>Landscape &amp; Nature Photography</li>
+          <li>Travel &amp; Destination Photography</li>
+          <li>Golden Hour &amp; Sunset Photography</li>
+          <li>Night, Neon &amp; Long-Exposure Photography</li>
+          <li>Architecture &amp; Cityscape Photography</li>
+          <li>Aerial &amp; Drone-Style Photography</li>
+        </ul>
+      </div>
+
+      <div class="category-card">
+        <span class="count-tag">6 GUIDES</span>
+        <h3>Interior, Real Estate &amp; Lifestyle Spaces</h3>
+        <p>Bright, inviting spaces for homes, listings, and hospitality.</p>
+        <ul class="guide-list">
+          <li>Interior Design Photography</li>
+          <li>Real Estate &amp; Home Staging Photos</li>
+          <li>Kitchen, Bath &amp; Home Renovation Visuals</li>
+          <li>Cafe, Restaurant &amp; Hospitality Interiors</li>
+          <li>Garden, Patio &amp; Outdoor Living Photography</li>
+          <li>Seasonal &amp; Holiday Lifestyle Photos</li>
+        </ul>
+      </div>
+
+      <div class="category-card wide">
+        <span class="count-tag">6 GUIDES</span>
+        <h3>Style, Lighting &amp; Special Photography Looks</h3>
+        <p>Lighting setups and signature looks that add instant mood and polish.</p>
+        <ul class="guide-list">
+          <li>Studio Lighting Setups</li>
+          <li>Vintage &amp; Film Photography Looks</li>
+          <li>Black &amp; White Photography</li>
+          <li>Macro &amp; Close-Up Photography</li>
+          <li>Wildlife &amp; Pet Photography</li>
+          <li>Cinematic &amp; Movie-Still Photography</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
+    <span class="eyebrow">What's Inside</span>
+    <h2>Everything you get with this upgrade.</h2>
+    <div class="box-contents-grid" style="margin-top: 24px;">
+      <img src="images/photography-guides-pack.jpg" alt="AI Photography &amp; Realism Vault Mockup">
+      <ul class="include-list">
+        <li>
+          <span class="ico-badge">
+            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5a1 1 0 0 0 1 1h5"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"></path></svg>
+          </span>
+          <div class="text-content">
+            <strong>30 Photography &amp; Realism Image Guides</strong>
+            <span class="sub">Organized into 5 categories covering portraits, product and food photography, landscapes and travel, interiors and real estate, and special photographic looks.</span>
+          </div>
+        </li>
+        <li>
+          <span class="ico-badge">
+            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+          </span>
+          <div class="text-content">
+            <strong>300+ Done-For-You Prompts</strong>
+            <span class="sub">10 ready-to-copy prompts in every guide, plus a plug-and-play formula for creating endless new ones.</span>
+          </div>
+        </li>
+        <li>
+          <span class="ico-badge">
+            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path><path d="M12 9v6"></path></svg>
+          </span>
+          <div class="text-content">
+            <strong>Lifetime Access &amp; Instant Download</strong>
+            <span class="sub">Get immediate access to every guide as editable PDF and DOCX files with no recurring fees.</span>
+          </div>
+        </li>
+        <li>
+          <span class="ico-badge">
+            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </span>
+          <div class="text-content">
+            <strong>Full PLR License Included</strong>
+            <span class="sub">Use the guides for clients, rebrand them, and resell them or bundle them into your own products.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="tight">
+  <div class="wrap">
+    <div class="pricing-card">
+      <div class="badge amber">Special One-Time Upgrade Offer</div>
+      <h2>Upgrade Your Account Today</h2>
+      <p class="sub">One-time payment. Lifetime access. Instant access to all 30 photography &amp; realism guides.</p>
+      <a href="https://warriorplus.com/o2/buy/REPLACE_WITH_NEW_BUY_LINK"><img src="https://warriorplus.com/o2/btn/REPLACE_WITH_NEW_BUTTON" alt="Buy Now Button"></a>
+      <div>
+        <a href="https://warriorplus.com/o/nothanks/REPLACE_WITH_NEW_PRODUCT_ID" class="no-thanks-link">No Thanks, I'll pass on the 30 Photography &amp; Realism guides upgrade</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
+    <div class="wplus_spdisclaimer"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="https://www.maxrylski.com/contact-us" target="_blank">Contact Page</a> | 
+    <a href="https://www.maxrylski.com/terms-and-conditions" target="_blank">Terms and Conditions</a> | 
+    <a href="https://www.maxrylski.com/privacy-policy" target="_blank">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>
