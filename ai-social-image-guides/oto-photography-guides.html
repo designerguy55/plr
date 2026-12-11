@@ -254,6 +254,33 @@
   }
   .guide-list li::before { content: "\2713"; position: absolute; left: 0; color: #3f6b4f; font-weight: 700; }
   .section-sub { font-size: 17.5px; text-align: center; margin: 0 auto 8px; max-width: 640px; }
+
+  /* EXAMPLE IMAGE GALLERY */
+  .example-category { margin-top: 40px; }
+  .example-category h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .example-grid { display: grid; gap: 12px; }
+  .example-grid.square, .example-grid.landscape { grid-template-columns: repeat(4, 1fr); }
+  .example-grid.wide { grid-template-columns: repeat(2, 1fr); }
+  .example-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .example-grid.square img { aspect-ratio: 1 / 1; }
+  .example-grid.wide img { aspect-ratio: 16 / 9; }
+  .example-grid.landscape img { aspect-ratio: 4 / 5; }
+  @media (max-width: 640px) {
+    .example-grid.square, .example-grid.landscape { grid-template-columns: repeat(2, 1fr); }
+    .example-grid.wide { grid-template-columns: 1fr; }
+  }
 </style>
 <script type="text/javascript" src="https://warriorplus.com/o2/js/REPLACE_WITH_NEW_PRODUCT_ID" defer></script>
 </head>
@@ -270,7 +297,7 @@
     <div class="badge">Exclusive Expansion Pack</div>
     <h1>Add 30 More Done-For-You AI Guides For <span>Photography &amp; Realism</span></h1>
     <div style="max-width: 680px; margin: 28px auto;">
-      <img src="images/photography-guides-box.jpg" alt="AI Photography &amp; Realism Vault Preview" style="width: 100%; height: auto; display: block; border-radius: 12px;">
+      <img src="images/photography-guides-header.jpg" alt="AI Photography &amp; Realism Vault Preview" style="width: 100%; height: auto; display: block; border-radius: 12px;">
     </div>
   </div>
 </header>
@@ -398,10 +425,96 @@
 
 <section class="tight light">
   <div class="wrap">
+    <h2>Check out some examples</h2>
+    <p class="section-sub">Here are some images created using the exact prompts from this library...</p>
+
+    <div class="example-category">
+      <h3>Professional Headshots &amp; Portraits</h3>
+      <div class="example-grid square">
+        <img src="images/portrait-1.jpg" alt="Professional Headshots &amp; Portraits example 1" loading="lazy">
+        <img src="images/portrait-2.jpg" alt="Professional Headshots &amp; Portraits example 2" loading="lazy">
+        <img src="images/portrait-3.jpg" alt="Professional Headshots &amp; Portraits example 3" loading="lazy">
+        <img src="images/portrait-4.jpg" alt="Professional Headshots &amp; Portraits example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Interior Design Photography</h3>
+      <div class="example-grid wide">
+        <img src="images/interior-1.jpg" alt="Interior Design Photography example 1" loading="lazy">
+        <img src="images/interior-2.jpg" alt="Interior Design Photography example 2" loading="lazy">
+        <img src="images/interior-3.jpg" alt="Interior Design Photography example 3" loading="lazy">
+        <img src="images/interior-4.jpg" alt="Interior Design Photography example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Candid &amp; Lifestyle People Photos</h3>
+      <div class="example-grid square">
+        <img src="images/candid-1.jpg" alt="Candid &amp; Lifestyle People Photos example 1" loading="lazy">
+        <img src="images/candid-2.jpg" alt="Candid &amp; Lifestyle People Photos example 2" loading="lazy">
+        <img src="images/candid-3.jpg" alt="Candid &amp; Lifestyle People Photos example 3" loading="lazy">
+        <img src="images/candid-4.jpg" alt="Candid &amp; Lifestyle People Photos example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Aerial &amp; Drone-Style Photography</h3>
+      <div class="example-grid wide">
+        <img src="images/aerial-1.jpg" alt="Aerial &amp; Drone-Style Photography example 1" loading="lazy">
+        <img src="images/aerial-2.jpg" alt="Aerial &amp; Drone-Style Photography example 2" loading="lazy">
+        <img src="images/aerial-3.jpg" alt="Aerial &amp; Drone-Style Photography example 3" loading="lazy">
+        <img src="images/aerial-4.jpg" alt="Aerial &amp; Drone-Style Photography example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Macro &amp; Close-Up Photography</h3>
+      <div class="example-grid square">
+        <img src="images/macro-1.jpg" alt="Macro &amp; Close-Up Photography example 1" loading="lazy">
+        <img src="images/macro-2.jpg" alt="Macro &amp; Close-Up Photography example 2" loading="lazy">
+        <img src="images/macro-3.jpg" alt="Macro &amp; Close-Up Photography example 3" loading="lazy">
+        <img src="images/macro-4.jpg" alt="Macro &amp; Close-Up Photography example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Seasonal &amp; Holiday Lifestyle Photos</h3>
+      <div class="example-grid wide">
+        <img src="images/seasonal-1.jpg" alt="Seasonal &amp; Holiday Lifestyle Photos example 1" loading="lazy">
+        <img src="images/seasonal-2.jpg" alt="Seasonal &amp; Holiday Lifestyle Photos example 2" loading="lazy">
+        <img src="images/seasonal-3.jpg" alt="Seasonal &amp; Holiday Lifestyle Photos example 3" loading="lazy">
+        <img src="images/seasonal-4.jpg" alt="Seasonal &amp; Holiday Lifestyle Photos example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Fashion &amp; Editorial Portraits</h3>
+      <div class="example-grid landscape">
+        <img src="images/fashion-1.jpg" alt="Fashion &amp; Editorial Portraits example 1" loading="lazy">
+        <img src="images/fashion-2.jpg" alt="Fashion &amp; Editorial Portraits example 2" loading="lazy">
+        <img src="images/fashion-3.jpg" alt="Fashion &amp; Editorial Portraits example 3" loading="lazy">
+        <img src="images/fashion-4.jpg" alt="Fashion &amp; Editorial Portraits example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Night, Neon &amp; Long-Exposure Photography</h3>
+      <div class="example-grid wide">
+        <img src="images/neon-1.jpg" alt="Night, Neon &amp; Long-Exposure Photography example 1" loading="lazy">
+        <img src="images/neon-2.jpg" alt="Night, Neon &amp; Long-Exposure Photography example 2" loading="lazy">
+        <img src="images/neon-3.jpg" alt="Night, Neon &amp; Long-Exposure Photography example 3" loading="lazy">
+        <img src="images/neon-4.jpg" alt="Night, Neon &amp; Long-Exposure Photography example 4" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
     <span class="eyebrow">What's Inside</span>
     <h2>Everything you get with this upgrade.</h2>
-    <div class="box-contents-grid" style="margin-top: 24px;">
-      <img src="images/photography-guides-pack.jpg" alt="AI Photography &amp; Realism Vault Mockup">
+    <div style="margin-top: 24px;">
       <ul class="include-list">
         <li>
           <span class="ico-badge">

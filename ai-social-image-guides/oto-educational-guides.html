@@ -254,6 +254,34 @@
   }
   .guide-list li::before { content: "\2713"; position: absolute; left: 0; color: #3f6b4f; font-weight: 700; }
   .section-sub { font-size: 17.5px; text-align: center; margin: 0 auto 8px; max-width: 640px; }
+
+  /* EXAMPLE IMAGE GALLERY */
+  .example-category { margin-top: 40px; }
+  .example-category h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .example-grid { display: grid; gap: 12px; }
+  .example-grid.square, .example-grid.tall, .example-grid.portrait { grid-template-columns: repeat(4, 1fr); }
+  .example-grid.wide { grid-template-columns: repeat(2, 1fr); }
+  .example-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .example-grid.square img { aspect-ratio: 1 / 1; }
+  .example-grid.wide img { aspect-ratio: 16 / 9; }
+  .example-grid.tall img { aspect-ratio: 9 / 16; }
+  .example-grid.portrait img { aspect-ratio: 3 / 4; }
+  @media (max-width: 640px) {
+    .example-grid.square, .example-grid.tall, .example-grid.portrait { grid-template-columns: repeat(2, 1fr); }
+    .example-grid.wide { grid-template-columns: 1fr; }
+  }
 </style>
 <script type="text/javascript" src="https://warriorplus.com/o2/js/REPLACE_WITH_NEW_PRODUCT_ID" defer></script>
 </head>
@@ -270,7 +298,7 @@
     <div class="badge">Exclusive Expansion Pack</div>
     <h1>Add 30 More Done-For-You AI Guides For <span>Educational &amp; Infographic Visuals</span></h1>
     <div style="max-width: 680px; margin: 28px auto;">
-      <img src="images/educational-guides-box.jpg" alt="AI Educational &amp; Infographic Visuals Vault Preview" style="width: 100%; height: auto; display: block; border-radius: 12px;">
+      <img src="images/educational-guides-header.jpg" alt="AI Educational &amp; Infographic Visuals Vault Preview" style="width: 100%; height: auto; display: block; border-radius: 12px;">
     </div>
   </div>
 </header>
@@ -397,10 +425,67 @@
 
 <section class="tight light">
   <div class="wrap">
+    <h2>Check out some examples</h2>
+    <p class="section-sub">Here are some images created using the exact prompts from this library...</p>
+
+    <div class="example-category">
+      <h3>Educational Posters &amp; Wall Charts</h3>
+      <div class="example-grid portrait">
+        <img src="images/poster-1.jpg" alt="Educational Posters &amp; Wall Charts example 1" loading="lazy">
+        <img src="images/poster-2.jpg" alt="Educational Posters &amp; Wall Charts example 2" loading="lazy">
+        <img src="images/poster-3.jpg" alt="Educational Posters &amp; Wall Charts example 3" loading="lazy">
+        <img src="images/poster-4.jpg" alt="Educational Posters &amp; Wall Charts example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Course Cover &amp; Module Graphics</h3>
+      <div class="example-grid wide">
+        <img src="images/course-1.jpg" alt="Course Cover &amp; Module Graphics example 1" loading="lazy">
+        <img src="images/course-2.jpg" alt="Course Cover &amp; Module Graphics example 2" loading="lazy">
+        <img src="images/course-3.jpg" alt="Course Cover &amp; Module Graphics example 3" loading="lazy">
+        <img src="images/course-4.jpg" alt="Course Cover &amp; Module Graphics example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Classic Vertical Infographics</h3>
+      <div class="example-grid tall">
+        <img src="images/infographic-1.jpg" alt="Classic Vertical Infographics example 1" loading="lazy">
+        <img src="images/infographic-2.jpg" alt="Classic Vertical Infographics example 2" loading="lazy">
+        <img src="images/infographic-3.jpg" alt="Classic Vertical Infographics example 3" loading="lazy">
+        <img src="images/infographic-4.jpg" alt="Classic Vertical Infographics example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Nutrition &amp; Healthy Eating Graphics</h3>
+      <div class="example-grid portrait">
+        <img src="images/nutrition-1.jpg" alt="Nutrition &amp; Healthy Eating Graphics example 1" loading="lazy">
+        <img src="images/nutrition-2.jpg" alt="Nutrition &amp; Healthy Eating Graphics example 2" loading="lazy">
+        <img src="images/nutrition-3.jpg" alt="Nutrition &amp; Healthy Eating Graphics example 3" loading="lazy">
+        <img src="images/nutrition-4.jpg" alt="Nutrition &amp; Healthy Eating Graphics example 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="example-category">
+      <h3>Educational Comic Strips &amp; Panels</h3>
+      <div class="example-grid wide">
+        <img src="images/comic-1.jpg" alt="Educational Comic Strips &amp; Panels example 1" loading="lazy">
+        <img src="images/comic-2.jpg" alt="Educational Comic Strips &amp; Panels example 2" loading="lazy">
+        <img src="images/comic-3.jpg" alt="Educational Comic Strips &amp; Panels example 3" loading="lazy">
+        <img src="images/comic-4.jpg" alt="Educational Comic Strips &amp; Panels example 4" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
     <span class="eyebrow">What's Inside</span>
     <h2>Everything you get with this upgrade.</h2>
-    <div class="box-contents-grid" style="margin-top: 24px;">
-      <img src="images/educational-guides-pack.jpg" alt="AI Educational &amp; Infographic Visuals Vault Mockup">
+    <div style="margin-top: 24px;">
       <ul class="include-list">
         <li>
           <span class="ico-badge">
