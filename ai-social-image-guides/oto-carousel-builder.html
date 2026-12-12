@@ -244,6 +244,9 @@
 
   .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
   @media (max-width: 640px) { .step-grid { grid-template-columns: 1fr; } }
+  .example-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+  @media (max-width: 640px) { .example-grid { grid-template-columns: repeat(2, 1fr); } }
+  .example-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
   .section-sub { font-size: 17.5px; text-align: center; margin: 0 auto 8px; max-width: 640px; }
 </style>
 <script type="text/javascript" src="https://warriorplus.com/o2/js/z8s1kk" defer></script>
@@ -331,6 +334,24 @@
 
 <section class="tight light">
   <div class="wrap">
+    <span class="eyebrow">Examples</span>
+    <h2>Check out some examples</h2>
+    <p class="section-sub">Here are some images created with this tool...</p>
+    <div class="example-grid">
+      <img src="images/slide-1.jpg" alt="Carousel slide example 1 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-2.jpg" alt="Carousel slide example 2 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-3.jpg" alt="Carousel slide example 3 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-4.jpg" alt="Carousel slide example 4 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-5.jpg" alt="Carousel slide example 5 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-6.jpg" alt="Carousel slide example 6 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-7.jpg" alt="Carousel slide example 7 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-8.jpg" alt="Carousel slide example 8 created with the Carousel Image Prompt Builder">
+    </div>
+  </div>
+</section>
+
+<section class="tight light bg-grey">
+  <div class="wrap">
     <span class="eyebrow">What The Tool Does</span>
     <h2>Built to make carousels <span>fast and consistent.</span></h2>
 
@@ -369,7 +390,7 @@
   </div>
 </section>
 
-<section class="tight light bg-grey">
+<section class="tight light">
   <div class="wrap">
     <span class="eyebrow">What's Inside</span>
     <h2>Everything you get with this upgrade.</h2>
