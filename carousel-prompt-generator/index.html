@@ -467,6 +467,9 @@
   .example-grid.grid-4x2 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .example-grid.grid-4x2 img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
   @media (max-width: 640px) { .example-grid.grid-4x2 { grid-template-columns: repeat(2, 1fr); } }
+  .example-grid.grid-3x2 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .example-grid.grid-3x2 img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  @media (max-width: 640px) { .example-grid.grid-3x2 { grid-template-columns: repeat(2, 1fr); } }
   .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
   @media (max-width: 640px) { .tool-grid { grid-template-columns: 1fr; } }
   .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
@@ -580,7 +583,9 @@
     <span class="eyebrow">Examples</span>
     <h2>Check out some examples</h2>
     <p class="section-sub">Here are some images created with this tool...</p>
-    <div class="example-grid grid-4x2" style="margin-top: 28px;">
+    <div class="example-group">
+      <h3 class="example-group-title">Coach / Course Creator Carousel Images</h3>
+      <div class="example-grid grid-4x2" style="margin-top: 0;">
       <img src="images/slide-1.jpg" alt="Carousel slide example 1 created with the Carousel Image Prompt Builder">
       <img src="images/slide-2.jpg" alt="Carousel slide example 2 created with the Carousel Image Prompt Builder">
       <img src="images/slide-3.jpg" alt="Carousel slide example 3 created with the Carousel Image Prompt Builder">
@@ -589,6 +594,18 @@
       <img src="images/slide-6.jpg" alt="Carousel slide example 6 created with the Carousel Image Prompt Builder">
       <img src="images/slide-7.jpg" alt="Carousel slide example 7 created with the Carousel Image Prompt Builder">
       <img src="images/slide-8.jpg" alt="Carousel slide example 8 created with the Carousel Image Prompt Builder">
+      </div>
+    </div>
+    <div class="example-group">
+      <h3 class="example-group-title">Fitness Carousel Images</h3>
+      <div class="example-grid grid-3x2">
+      <img src="images/fitness-slide-1.jpg" alt="Fitness carousel image example 1 created with the Carousel Image Prompt Builder">
+      <img src="images/fitness-slide-2.jpg" alt="Fitness carousel image example 2 created with the Carousel Image Prompt Builder">
+      <img src="images/fitness-slide-3.jpg" alt="Fitness carousel image example 3 created with the Carousel Image Prompt Builder">
+      <img src="images/fitness-slide-4.jpg" alt="Fitness carousel image example 4 created with the Carousel Image Prompt Builder">
+      <img src="images/fitness-slide-5.jpg" alt="Fitness carousel image example 5 created with the Carousel Image Prompt Builder">
+      <img src="images/fitness-slide-6.jpg" alt="Fitness carousel image example 6 created with the Carousel Image Prompt Builder">
+      </div>
     </div>
   </div>
 </section>
