@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel &amp; Short Cover Prompt Builder - Carousel Image Prompt Builder Upgrade</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #141414;
+    --surface: #1e1e1e;
+    --surface2: #262626;
+    --border: #333333;
+    --blue: #1a1a1a;
+    --blue-light: #ffffff;
+    --blue-dim: #4d4d4d;
+    --text: #f2f2f0;
+    --text-muted: #a6a6a3;
+    --green: #4a7a5c;
+    --amber: #8a8a86;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; }
+  section.tight { padding: 48px 0; }
+  h1, h2, h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #1a1a1a;
+    text-align: center;
+  }
+  h1 span, h2 span { color: #b5643f; }
+  p { color: #1a1a1a; font-weight: 300; font-size: 18px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid var(--blue-dim);
+    background: rgba(26,26,26,0.06);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .badge.amber {
+    color: #1a1a1a;
+    border-color: #d9a441;
+    background: rgba(26,26,26,0.08);
+  }
+
+  /* TOP ANNOUNCEMENT BANNER */
+  .top-banner {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    text-align: center;
+  }
+  .top-banner p {
+    color: var(--text);
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+
+  /* LIGHT THEME OVERRIDE */
+  .light {
+    --bg: #ffffff;
+    --surface: #f7f7f6;
+    --surface2: #eeeeec;
+    --border: #dcdcda;
+    --text: #1a1a1a;
+    --text-muted: #6e6e6b;
+    --blue-light: #1a1a1a;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .light.bg-grey { background: #f7f7f5; }
+
+  /* HERO */
+  header.hero {
+    text-align: center;
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero h1 { font-size: clamp(32px, 5.2vw, 54px); margin-bottom: 20px; }
+
+  /* SECTION HEADERS */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+    display: block;
+    text-align: center;
+  }
+  section h2 { font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 16px; }
+
+  /* FEATURE LIST */
+  .feature-list { list-style: none; margin-top: 8px; }
+  .feature-list li {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 20px;
+    color: var(--text);
+    align-items: flex-start;
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-list .ico-badge {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(26,26,26,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .feature-list .ico-badge svg { width: 19px; height: 19px; stroke: var(--blue); fill: none; }
+  .feature-list .sub { display: block; font-size: 18px; color: var(--text-muted); margin-top: 2px; font-weight: 300; }
+
+  /* CATEGORY GRID */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+  @media (max-width: 640px) { .category-grid { grid-template-columns: 1fr; } }
+  .category-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .category-card h3 {
+    text-align: left;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .category-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+  .count-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    color: var(--blue);
+  }
+
+  /* WHATS INCLUDED */
+  .include-list { list-style: none; }
+  .include-list li {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+    color: var(--text);
+    align-items: flex-start;
+  }
+  .include-list li:last-child { border-bottom: none; }
+  .box-contents-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+  .box-contents-grid img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  @media (max-width: 700px) { .box-contents-grid { grid-template-columns: 1fr; } }
+  .include-list .ico-badge {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(26,26,26,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .include-list .ico-badge svg { width: 19px; height: 19px; stroke: var(--blue); fill: none; }
+  .include-list li .text-content { display: flex; flex-direction: column; }
+  .include-list li .text-content strong { color: var(--text); margin-bottom: 2px; }
+  .include-list li .text-content span.sub { font-size: 16.5px; color: var(--text-muted); font-weight: 300; }
+
+  /* PRICING */
+  .pricing-card {
+    background: #ffffff;
+    border: 1px solid #dcdcda;
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+    color: #1a1a1a;
+  }
+  .pricing-card h2 { color: #1a1a1a; }
+  .pricing-card .badge { margin-bottom: 16px; }
+  .pricing-card .sub { font-size: 15.5px; margin-bottom: 28px; color: #6e6e6b; }
+
+  /* NO THANKS LINK STYLING */
+  .no-thanks-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #6e6e6b;
+    text-decoration: underline;
+  }
+  .no-thanks-link:hover {
+    color: #1a1a1a;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 48px 24px 64px;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  footer a {
+    color: var(--blue-light);
+    text-decoration: none;
+    margin: 0 12px;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+  @media (max-width: 640px) { .step-grid { grid-template-columns: 1fr; } }
+  .example-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+  @media (max-width: 640px) { .example-grid { grid-template-columns: repeat(2, 1fr); } }
+  .example-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .section-sub { font-size: 17.5px; text-align: center; margin: 0 auto 8px; max-width: 640px; }
+</style>
+<script type="text/javascript" src="https://warriorplus.com/o2/js/REPLACE_WITH_NEW_PRODUCT_ID" defer></script>
+</head>
+<body>
+<div class="top-banner">
+  <div class="wrap">
+    <p>Thanks for your purchase! Before you head to your downloads, check out this exclusive, one-time upgrade offer...</p>
+  </div>
+</div>
+
+<header class="hero light">
+  <div class="wrap">
+    <div class="badge">Exclusive Upgrade Tool</div>
+    <h1>Create Scroll-Stopping <span>Reel, TikTok &amp; Shorts Covers</span> With AI, In Under A Minute</h1>
+    <div style="max-width: 680px; margin: 28px auto;">
+      <img src="images/reel-cover-builder-box.jpg" alt="Reel and Short Cover Prompt Builder Preview" style="width: 100%; height: auto; display: block; border-radius: 12px;">
+    </div>
+  </div>
+</header>
+
+<section class="light">
+  <div class="wrap">
+    <span class="eyebrow">Why Get This Upgrade?</span>
+    <h2>Your carousels get the saves. <span>Your video covers get the clicks.</span></h2>
+    <ul class="feature-list" style="margin-top: 24px;">
+      <li>
+        <div>
+          <strong>The cover decides whether people watch</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">On Reels, TikTok, and YouTube Shorts, the cover or thumbnail is often the first thing people see on your profile and in search. A weak cover means a video that never gets a chance.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Pick a hook style and get the prompt</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">Choose from 7 proven cover styles, such as bold text hook, curiosity, before and after, number listicle, close-up impact, object spotlight, and atmospheric scene. The tool writes a ready-to-paste image prompt for each.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Built for vertical video and its safe zones</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">Prompts are made for a 9:16 cover, and an optional setting keeps important elements away from the areas each platform's buttons and captions cover.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>With a person, faceless, or no subject at all</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">Choose a cover with a person, a faceless or hands-only shot, or a clean no-subject design. It works for personal brands and faceless pages alike.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Nothing to install and no account to create</strong>
+          <span class="sub" style="display: block; margin-top: 4px;">It's a single file that runs in your web browser. Fill it in, copy your prompts, and paste them into your AI image tool. No monthly fees.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="tight light bg-grey">
+  <div class="wrap">
+    <span class="eyebrow">How It Works</span>
+    <h2>From video topic to finished cover prompts <span>in under a minute.</span></h2>
+    <div class="step-grid">
+      <div class="category-card">
+        <span class="count-tag">STEP 1</span>
+        <h3>Enter your video topic</h3>
+        <p>Type what the video is about and who it's for. Or tap a niche preset to fill the form instantly.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">STEP 2</span>
+        <h3>Choose your hook styles</h3>
+        <p>Pick your platform, one or more cover hook styles, and your visual look, including color punch.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">STEP 3</span>
+        <h3>Copy your prompts</h3>
+        <p>Get a prompt for each cover style and paste them into your AI image tool. Copy them one at a time or all at once.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
+    <span class="eyebrow">What The Tool Does</span>
+    <h2>Built to make covers that <span>stand out in the feed.</span></h2>
+    <div class="category-grid">
+      <div class="category-card">
+        <span class="count-tag">PLATFORMS</span>
+        <h3>Reels, TikTok &amp; Shorts</h3>
+        <p>Choose the platform and the prompt adjusts for it, including a safe-zone note for where that app places its buttons and text.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">HOOK STYLES</span>
+        <h3>7 Cover Styles</h3>
+        <p>Bold text hook, curiosity, before and after, number listicle, close-up impact, object spotlight, and atmospheric scene.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">SUBJECT</span>
+        <h3>Person, Faceless, Or None</h3>
+        <p>Build covers around a person, a faceless or hands-only shot, or a clean design with no subject.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">COLOR PUNCH</span>
+        <h3>Natural To Ultra-Punchy</h3>
+        <p>Dial the color intensity from natural to vibrant to ultra-punchy so your cover pops against the rest of the feed.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">TEXT CONTROL</span>
+        <h3>Leave Space Or Render Text</h3>
+        <p>AI tools often misspell text. Get covers with clean space for your title, or have your cover text placed in the image.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">VARIATIONS</span>
+        <h3>Multiple Layouts Per Style</h3>
+        <p>Generate several layout options for each hook style so you can test which cover gets more views.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">CONSISTENCY</span>
+        <h3>Style Lock</h3>
+        <p>A reusable style block keeps colors, fonts, and look the same, so all your covers look like one brand.</p>
+      </div>
+      <div class="category-card">
+        <span class="count-tag">EXTRAS</span>
+        <h3>Cover Text Ideas &amp; Presets</h3>
+        <p>Get a prompt for an AI chat tool that writes short cover titles, plus 6 one-click niche presets and an optional Midjourney aspect ratio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight light bg-grey">
+  <div class="wrap">
+    <span class="eyebrow">What's Inside</span>
+    <h2>Everything you get with this upgrade.</h2>
+    <div class="box-contents-grid" style="margin-top: 24px;">
+      <img src="images/reel-cover-builder-screenshot.jpg" alt="Reel and Short Cover Prompt Builder Screenshot">
+      <ul class="include-list">
+        <li>
+          <span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg></span>
+          <div class="text-content"><strong>Reel &amp; Short Cover Prompt Builder</strong><span class="sub">The complete browser-based tool for building AI cover image prompts for vertical video.</span></div>
+        </li>
+        <li>
+          <span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5a1 1 0 0 0 1 1h5"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"></path></svg></span>
+          <div class="text-content"><strong>Cover Text Ideas Prompt</strong><span class="sub">Generate a prompt for an AI chat tool that writes short, punchy titles for your covers.</span></div>
+        </li>
+        <li>
+          <span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path><path d="M12 9v6"></path></svg></span>
+          <div class="text-content"><strong>Lifetime Access &amp; Instant Download</strong><span class="sub">Get immediate access to the tool with no recurring fees. It runs in your browser and remembers your last settings.</span></div>
+        </li>
+        <li>
+          <span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+          <div class="text-content"><strong>Full PLR License Included</strong><span class="sub">Use the tool for clients, rebrand it with your own name, and resell it or bundle it into your own products.</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section id="pricing" class="tight">
+  <div class="wrap">
+    <div class="pricing-card">
+      <div class="badge amber">Special One-Time Upgrade Offer</div>
+      <h2>Upgrade Your Account Today</h2>
+      <p class="sub">One-time payment. Lifetime access. Instant access to the Reel &amp; Short Cover Prompt Builder.</p>
+      <a href="https://warriorplus.com/o2/buy/REPLACE_WITH_NEW_BUY_LINK"><img src="https://warriorplus.com/o2/btn/REPLACE_WITH_NEW_BUTTON" alt="Buy Now Button"></a>
+      <div>
+        <a href="https://warriorplus.com/o/nothanks/REPLACE_WITH_NEW_PRODUCT_ID" class="no-thanks-link">No Thanks, I'll pass on the Reel &amp; Short Cover Prompt Builder upgrade</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
+    <div class="wplus_spdisclaimer"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="https://www.maxrylski.com/contact-us" target="_blank">Contact Page</a> | 
+    <a href="https://www.maxrylski.com/terms-and-conditions" target="_blank">Terms and Conditions</a> | 
+    <a href="https://www.maxrylski.com/privacy-policy" target="_blank">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>

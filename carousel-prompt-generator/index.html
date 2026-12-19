@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carousel Image Prompt Builder - Turn Any Topic Into A Full Set Of Matching AI Carousel Image Prompts</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!-- WarriorPlus Sales Page Code -->
+<script type="text/javascript" src="https://warriorplus.com/o2/js/REPLACE_WITH_NEW_PRODUCT_ID" defer></script>
+<style>
+  :root {
+    --bg: #141414;
+    --surface: #1e1e1e;
+    --surface2: #262626;
+    --border: #333333;
+    --blue: #1a1a1a;
+    --blue-light: #ffffff;
+    --blue-dim: #4d4d4d;
+    --text: #f2f2f0;
+    --text-muted: #a6a6a3;
+    --green: #4a7a5c;
+    --amber: #8a8a86;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; }
+  section.tight { padding: 48px 0; }
+  h1, h2, h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #1a1a1a;
+    text-align: center;
+  }
+  h1 span, h2 span { color: #b5643f; }
+  p { color: #1a1a1a; font-weight: 300; font-size: 18px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid var(--blue-dim);
+    background: rgba(26,26,26,0.06);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .badge.amber {
+    color: #1a1a1a;
+    border-color: #d9a441;
+    background: rgba(26,26,26,0.08);
+  }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--blue-dim);
+    margin: 40px auto;
+  }
+
+  .light {
+    --bg: #ffffff;
+    --surface: #f7f7f6;
+    --surface2: #eeeeec;
+    --border: #dcdcda;
+    --text: #1a1a1a;
+    --text-muted: #6e6e6b;
+    --blue: #1a1a1a;
+    --blue-light: #1a1a1a;
+    --blue-dim: #3d3d3d;
+    --green: #3f6b4f;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .bg-grey { background-color: #f7f7f5; }
+
+  .example-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    margin-top: 16px;
+  }
+
+  .example-group { margin-top: 40px; }
+  .example-group:first-of-type { margin-top: 24px; }
+  .example-group-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .example-grid.grid-2x2 { grid-template-columns: repeat(2, 1fr); }
+  .example-grid .example-img { margin-top: 0; }
+  @media (max-width: 768px) { .example-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  header.hero {
+    text-align: center;
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  header.hero h1 { font-size: clamp(32px, 5.2vw, 54px); margin-bottom: 20px; }
+  header.hero .lede {
+    font-size: 19px;
+    color: var(--text);
+    font-weight: 300;
+    max-width: 680px;
+    margin: 0 auto 32px;
+  }
+  .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--blue);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 16px 36px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .price-note { font-size: 14px; color: var(--text-muted); }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+    display: block;
+    text-align: center;
+  }
+  section h2 { font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 16px; }
+  section .section-sub { font-size: 17.5px; margin-bottom: 40px; }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 8px;
+  }
+  @media (max-width: 640px) { .stat-strip { grid-template-columns: 1fr; } }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--blue-light);
+    margin-bottom: 6px;
+  }
+  .stat-card p { font-size: 15px; margin: 0; }
+
+  .usecase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 8px;
+  }
+  @media (max-width: 768px) { .usecase-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .usecase-grid { grid-template-columns: 1fr; } }
+  .usecase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .usecase-card .usecase-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--blue-light);
+    margin-bottom: 6px;
+  }
+  .usecase-card p { font-size: 15px; margin: 0; }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 640px) { .problem-grid { grid-template-columns: 1fr; } }
+  .problem-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .problem-card .tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .problem-card.bad .tag { color: #e0805c; }
+  .problem-card.good .tag { color: var(--green); }
+  .problem-card ul { list-style: none; }
+  .problem-card li {
+    color: var(--text);
+    font-size: 16px;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .problem-card.bad li::before { content: "✕"; position: absolute; left: 0; color: #e0805c; }
+  .problem-card.good li::before { content: "✓"; position: absolute; left: 0; color: var(--green); }
+
+  .feature-list { list-style: none; margin-top: 8px; }
+  .feature-list li {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+    color: var(--text);
+    align-items: flex-start;
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-list .ico-badge {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(26,26,26,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .feature-list .ico-badge svg { width: 19px; height: 19px; stroke: var(--blue); fill: none; }
+  .feature-list .sub { display: block; font-size: 15px; color: var(--text-muted); margin-top: 2px; font-weight: 300; }
+
+  .audience-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 768px) { .audience-mini-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .audience-mini-grid { grid-template-columns: 1fr; } }
+  .audience-mini {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .pricing-card {
+    background: #ffffff;
+    border: 1px solid #dcdcda;
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(60,40,25,0.06);
+  }
+  .pricing-card h2 { color: #1a1a1a; }
+  .pricing-card .badge { margin-bottom: 16px; }
+  .pricing-card .sub { font-size: 15.5px; margin-bottom: 28px; color: #6e6e6b; }
+  .pricing-card .cta-image { display: inline-block; }
+  .pricing-card .cta-image img { max-width: 100%; height: auto; }
+
+  /* VALUE STACK */
+  .value-stack {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .value-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  .value-row:last-child { border-bottom: none; }
+  .value-row .vname { font-weight: 700; color: var(--text); font-size: 16px; }
+  .value-row .vdesc { font-size: 14px; color: var(--text-muted); font-weight: 300; }
+  .value-row .vprice { font-weight: 700; color: var(--blue-light); font-size: 16px; white-space: nowrap; }
+  .value-total {
+    background: var(--surface2);
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .value-total .vname { font-size: 18px; }
+  .value-total .vprice { font-size: 20px; }
+
+  /* FAQ */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item h4 { font-size: 17.5px; color: var(--text); margin-bottom: 8px; font-weight: 500; }
+  .faq-item p { font-size: 16px; }
+
+  .faq-item.accordion { padding: 0; }
+  .faq-item.accordion summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 0;
+    font-size: 17.5px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-item.accordion summary::-webkit-details-marker { display: none; }
+  .faq-item.accordion summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .faq-item.accordion[open] summary::after {
+    content: "\2212";
+  }
+  .faq-item.accordion p { padding-bottom: 20px; }
+
+  .disclaimer-container { padding: 24px 0 48px; }
+
+  footer {
+    text-align: center;
+    padding: 48px 24px 64px;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s ease; }
+  .footer-links a:hover { color: var(--blue-light); text-decoration: underline; }
+
+  .fullsize-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 24px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* GUIDE GRID */
+  .guide-cat-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 44px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .guide-cat-title:first-of-type { margin-top: 8px; }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 8px;
+  }
+  @media (max-width: 768px) { .guide-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .guide-grid { grid-template-columns: 1fr; } }
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .guide-cover {
+    aspect-ratio: 3 / 4;
+    background: repeating-linear-gradient(45deg, var(--surface2), var(--surface2) 10px, var(--surface) 10px, var(--surface) 20px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .guide-cover.has-image { padding: 0; }
+  .guide-cover.has-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .guide-cover .cover-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .guide-cover .cover-num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--bg);
+    color: var(--blue-light);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .guide-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+  .guide-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--blue-light);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .guide-blurb {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    flex: 1;
+  }
+  .guide-pills { display: flex; gap: 8px; }
+  .guide-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+    border: 1px solid var(--blue-dim);
+    background: rgba(26,26,26,0.06);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .example-grid.grid-4x2 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .example-grid.grid-4x2 img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  @media (max-width: 640px) { .example-grid.grid-4x2 { grid-template-columns: repeat(2, 1fr); } }
+  .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
+  @media (max-width: 640px) { .tool-grid { grid-template-columns: 1fr; } }
+  .tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .tool-card h3 { text-align: left; font-size: 20px; margin-bottom: 8px; color: var(--text); }
+  .tool-card p { font-size: 15px; color: var(--text-muted); }
+  .tool-tag { display: inline-block; font-size: 11px; font-weight: 700; background: var(--surface2); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; color: var(--blue); }
+  .box-contents-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; margin-top: 24px; }
+  .box-contents-grid img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  @media (max-width: 700px) { .box-contents-grid { grid-template-columns: 1fr; } }
+  .include-list { list-style: none; }
+  .include-list li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 17px; color: var(--text); align-items: flex-start; }
+  .include-list li:last-child { border-bottom: none; }
+  .include-list .ico-badge { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; background: rgba(181,100,63,0.12); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .include-list .ico-badge svg { width: 19px; height: 19px; stroke: #b5643f; fill: none; }
+  .include-list li .text-content { display: flex; flex-direction: column; }
+  .include-list li .text-content strong { color: var(--text); margin-bottom: 2px; }
+  .include-list li .text-content span.sub { font-size: 16.5px; color: var(--text-muted); font-weight: 300; }
+</style>
+</head>
+<body>
+
+<header class="hero light">
+  <div class="wrap">
+    <div class="badge">Brand-New Browser Tool / Full PLR License Included</div>
+    <h1>Turn Any Topic Into A Full Set Of Matching <span>AI Carousel Image Prompts</span> In Under A Minute</h1>
+    <p class="lede">Type your topic, pick a look, and get a ready-to-paste prompt for every slide: cover, content slides, recap, and closing call to action. All locked to one visual style, so your carousel looks like a matching set instead of ten random images.</p>
+    <div style="max-width: 680px; margin: 28px auto;">
+      <img src="images/carousel-builder-box.jpg" alt="Carousel Image Prompt Builder Preview" style="width: 100%; height: auto; display: block;">
+    </div>
+  </div>
+</header>
+
+<section class="tight light">
+  <div class="wrap">
+    <div class="pricing-card">
+      <div class="badge amber">Limited-Time Special Offer</div>
+      <h2>Grab Carousel Image Prompt Builder</h2>
+      <p class="sub">A simple browser tool that builds every slide prompt for you. One-time payment, nothing to install, no monthly fees</p>
+      <div class="cta-image">
+        <a href="https://warriorplus.com/o2/buy/REPLACE_WITH_NEW_BUY_LINK"><img src="https://warriorplus.com/o2/btn/REPLACE_WITH_NEW_BUTTON"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light bg-grey">
+  <div class="wrap">
+    <h2>Carousels get the saves and shares. <span>They're also the hardest AI images to keep consistent.</span></h2>
+    <p class="section-sub">A single AI image is easy. A carousel is 5 to 12 images that all have to look like they belong together: same colors, same fonts, same background style, same layout. Ask an AI image tool for slide after slide and it will happily change something on every one.</p>
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
+    <h2>Writing a separate prompt for every slide <span>takes forever.</span></h2>
+    <p class="section-sub">You write a cover prompt, then a prompt for slide 2, then slide 3, and by slide 6 you're copying and pasting style descriptions, fixing drift, and re-generating images that don't match the rest. A 10-slide carousel can eat an entire afternoon.</p>
+  </div>
+</section>
+
+<section class="tight light bg-grey">
+  <div class="wrap">
+    <h2>Introducing: <span>Carousel Image Prompt Builder</span></h2>
+    <p class="section-sub">A simple single-file tool that runs in your web browser. Enter your topic, choose a design style, color palette, background, and typography, and it writes a complete set of matching slide prompts for you, built around a locked style block so every slide stays consistent.</p>
+    <div class="problem-grid">
+      <div class="problem-card bad">
+        <span class="tag">Prompting Slide By Slide</span>
+        <ul>
+          <li>Rewriting style details for every single slide</li>
+          <li>Colors and fonts drifting from image to image</li>
+          <li>Hours spent on one carousel</li>
+          <li>Slides that look like they came from different posts</li>
+        </ul>
+      </div>
+      <div class="problem-card good">
+        <span class="tag">Using The Builder</span>
+        <ul>
+          <li>Every slide prompt generated in one click</li>
+          <li>One Style Lock keeps the whole set matching</li>
+          <li>A full carousel's prompts in under a minute</li>
+          <li>Copy one prompt at a time or all at once</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <span class="eyebrow">How It Works</span>
+    <h2>From topic to finished prompts, <span>in three steps.</span></h2>
+    <p class="section-sub">No prompting experience needed. Fill in the form and the tool does the rest.</p>
+    <div class="usecase-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="usecase-card">
+        <div class="usecase-title">1. Enter Your Topic</div>
+        <p>Type what the carousel is about, who it's for, and your call to action. Or tap a niche preset to fill the form instantly.</p>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-title">2. Choose Your Look</div>
+        <p>Pick a design style, color palette, background, typography, image size, and how many slides you want.</p>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-title">3. Copy Your Prompts</div>
+        <p>Get a prompt for every slide plus a style lock block. Paste them into your AI image tool and generate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight light bg-grey">
+  <div class="wrap">
+    <span class="eyebrow">Examples</span>
+    <h2>Check out some examples</h2>
+    <p class="section-sub">Here are some images created with this tool...</p>
+    <div class="example-grid grid-4x2" style="margin-top: 28px;">
+      <img src="images/slide-1.jpg" alt="Carousel slide example 1 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-2.jpg" alt="Carousel slide example 2 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-3.jpg" alt="Carousel slide example 3 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-4.jpg" alt="Carousel slide example 4 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-5.jpg" alt="Carousel slide example 5 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-6.jpg" alt="Carousel slide example 6 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-7.jpg" alt="Carousel slide example 7 created with the Carousel Image Prompt Builder">
+      <img src="images/slide-8.jpg" alt="Carousel slide example 8 created with the Carousel Image Prompt Builder">
+    </div>
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
+    <span class="eyebrow">What The Tool Does</span>
+    <h2>Built to make carousels <span>fast and consistent.</span></h2>
+    <div class="tool-grid">
+      <div class="tool-card"><span class="tool-tag">IMAGE PROMPTS</span><h3>Slide-By-Slide Prompts</h3><p>A separate prompt for the cover, every content slide, the recap, and the closing slide, with 5, 8, 10, or 12 slide options.</p></div>
+      <div class="tool-card"><span class="tool-tag">CONSISTENCY</span><h3>Style Lock</h3><p>A reusable style block that keeps colors, fonts, backgrounds, and layout the same across every slide.</p></div>
+      <div class="tool-card"><span class="tool-tag">VISUAL CONTROL</span><h3>10 Styles, 9 Palettes, 7 Backgrounds</h3><p>Mix minimal, bold, 3D, hand-drawn, neon, retro, and more with your choice of colors, backgrounds, and 6 typography moods.</p></div>
+      <div class="tool-card"><span class="tool-tag">SIZES</span><h3>4:5, 1:1, and 9:16</h3><p>Choose the image size that fits Instagram, LinkedIn, or vertical formats, with an optional Midjourney aspect ratio parameter.</p></div>
+      <div class="tool-card"><span class="tool-tag">TEXT CONTROL</span><h3>Leave Space Or Render Text</h3><p>AI tools often misspell text. Get clean images with room for your headlines, or placeholders for each slide's text rendered in the image.</p></div>
+      <div class="tool-card"><span class="tool-tag">PRESETS</span><h3>6 One-Click Niche Presets</h3><p>Coach, fitness, real estate, ecommerce, finance, and beauty presets fill in an example topic and matching visual style.</p></div>
+      <div class="tool-card"><span class="tool-tag">COPY MODE</span><h3>Slide Copy Prompt Mode</h3><p>Switch to copy mode to generate a prompt for an AI chat tool that writes your slide text, plus a caption, 3 hook variations, and hashtags.</p></div>
+      <div class="tool-card"><span class="tool-tag">WORKS ANYWHERE</span><h3>Any AI Image Tool</h3><p>The prompts work with ChatGPT, Midjourney, Gemini, Stable Diffusion, and other popular AI image generators.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight light bg-grey">
+  <div class="wrap">
+    <span class="eyebrow">Who Benefits</span>
+    <h2>Who this <span>carousel prompt tool</span> is built for.</h2>
+    <div class="audience-mini-grid">
+      <div class="audience-mini">Content Creators &amp; Influencers</div>
+      <div class="audience-mini">Social Media Managers &amp; VAs</div>
+      <div class="audience-mini">Coaches &amp; Course Creators</div>
+      <div class="audience-mini">Small Business Owners</div>
+      <div class="audience-mini">Faceless Page Owners</div>
+      <div class="audience-mini">Freelance Designers</div>
+      <div class="audience-mini">Agency Owners &amp; Consultants</div>
+      <div class="audience-mini">PLR Sellers &amp; Resellers</div>
+      <div class="audience-mini">Digital Product Creators</div>
+    </div>
+  </div>
+</section>
+
+<section class="tight light">
+  <div class="wrap">
+    <span class="eyebrow">PLR License Included</span>
+    <h2>Use the tool, service clients with it, <span>or sell it as your own</span></h2>
+    <p class="section-sub">Since you're getting a PLR license, there are a lot of different ways to benefit from this tool, not just as a user, but as a seller too. Every creator and business needs carousels, and now you own the rights to cash in on that demand.</p>
+    <div class="usecase-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="usecase-card"><div class="usecase-title">Sell It As Your Own</div><p>Rebrand the tool under your own name and sell it as a product, keeping 100% of the profit on every sale.</p></div>
+      <div class="usecase-card"><div class="usecase-title">Offer It As A Service</div><p>Use the tool to deliver finished carousels for clients, without starting each project from scratch.</p></div>
+      <div class="usecase-card"><div class="usecase-title">Bundle It Into Your Offers</div><p>Add it as a bonus to boost the value of a course, membership, or coaching program you already sell.</p></div>
+      <div class="usecase-card"><div class="usecase-title">Rebrand It In Seconds</div><p>The tool's name, title, and footer are set in one easy block of settings, so putting your own brand on it takes a couple of minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light bg-grey">
+  <div class="wrap">
+    <span class="eyebrow">What's Inside</span>
+    <h2>Everything you get <span>the moment you unlock this tool.</span></h2>
+    <div class="box-contents-grid">
+      <img src="images/carousel-builder-screenshot.jpg" alt="Carousel Image Prompt Builder Screenshot">
+      <ul class="include-list">
+      <li><span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg></span><div class="text-content"><strong>Carousel Image Prompt Builder</strong><span class="sub">The complete browser-based tool for building matching image prompts for any carousel topic.</span></div></li>
+      <li><span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5a1 1 0 0 0 1 1h5"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"></path></svg></span><div class="text-content"><strong>Slide Copy Prompt Mode</strong><span class="sub">Generate a prompt for an AI chat tool that writes your slide text, caption, hooks, and hashtags.</span></div></li>
+      <li><span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5a1 1 0 0 0 1 1h5"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"></path></svg></span><div class="text-content"><strong>Quick Start Instructions (PDF)</strong><span class="sub">A short guide that walks you through the tool step by step.</span></div></li>
+      <li><span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path><path d="M12 9v6"></path></svg></span><div class="text-content"><strong>Lifetime Access &amp; Instant Download</strong><span class="sub">Get immediate access with no recurring fees. It runs in your browser and remembers your last settings.</span></div></li>
+      <li><span class="ico-badge"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span><div class="text-content"><strong>Full PLR License Included</strong><span class="sub">Use the tool for clients, rebrand it with your own name, and resell it or bundle it into your own products.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="tight light">
+  <div class="wrap">
+    <div class="pricing-card">
+      <div class="badge amber">Limited-Time Special Offer</div>
+      <h2>Grab Carousel Image Prompt Builder</h2>
+      <p class="sub">A simple browser tool that builds every slide prompt for you. One-time payment, nothing to install, no monthly fees</p>
+      <div class="cta-image">
+        <a href="https://warriorplus.com/o2/buy/REPLACE_WITH_NEW_BUY_LINK"><img src="https://warriorplus.com/o2/btn/REPLACE_WITH_NEW_BUTTON"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item accordion">
+      <summary>Do I need a paid AI image tool to use the prompts?</summary>
+      <p>No. The prompts work with any AI image generator, free or paid, including ChatGPT, Midjourney, Gemini, and Stable Diffusion. You choose the tool that fits your budget.</p>
+    </details>
+    <details class="faq-item accordion">
+      <summary>Does this tool create the images itself?</summary>
+      <p>No. It writes the prompts. You paste them into the AI image tool of your choice to generate the images.</p>
+    </details>
+    <details class="faq-item accordion">
+      <summary>Is this a recurring subscription fee?</summary>
+      <p>No. You pay once for lifetime access to the tool. There are no monthly fees or hidden costs.</p>
+    </details>
+    <details class="faq-item accordion">
+      <summary>Do I need to install anything?</summary>
+      <p>No. The tool is a single file that opens in any web browser on desktop or mobile. There is no account to create and no API key needed.</p>
+    </details>
+    <details class="faq-item accordion">
+      <summary>Will all my slides really match?</summary>
+      <p>The Style Lock block keeps your style instructions identical across every slide prompt, which gives you the best chance of a matching set. The included instructions also show how to use your first image as a style reference for even closer results.</p>
+    </details>
+    <details class="faq-item accordion">
+      <summary>Do I need any design or prompting experience?</summary>
+      <p>No. Fill in the form, copy the prompts, and paste them into your AI image tool.</p>
+    </details>
+    <div class="faq-item">
+      <h4>What exactly does the PLR license allow me to do?</h4>
+      <p>This product comes with a PLR license. With this license you can use the tool in your own commercial projects and projects you create for clients. Plus you can sell this product as your own, under your name, your order buttons, etc.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card good">
+        <span class="tag">What you CAN do</span>
+        <ul>
+          <li>Sell unlimited times and keep all the money</li>
+          <li>Rename product &amp; put your own brand on it</li>
+          <li>Edit sales page and tool content</li>
+          <li>Rebrand the tool with your own name and settings</li>
+          <li>Edit the tool and create new variations or versions (V2, V3, V4, etc)</li>
+          <li>Create new products using the tool</li>
+          <li>Packaged into a bigger product</li>
+          <li>Offered as a bonus to a paid product</li>
+          <li>Added to a paid membership site</li>
+          <li>Have your own affiliate program</li>
+        </ul>
+      </div>
+      <div class="problem-card bad">
+        <span class="tag">What you CAN'T do</span>
+        <ul>
+          <li>Given away for free</li>
+          <li>Added to a free membership site</li>
+          <li>Offered through auction sites</li>
+          <li>Transfer Resale Rights</li>
+          <li>Transfer Master Resale Rights</li>
+          <li>Transfer Private Label Rights</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="disclaimer-container">
+  <div class="wrap">
+    <div class="wplus_spdisclaimer"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="https://www.maxrylski.com/contact-us" target="_blank" rel="noopener noreferrer">Contact Page</a>
+      <a href="https://www.maxrylski.com/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>
+      <a href="https://www.maxrylski.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
